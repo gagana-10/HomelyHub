@@ -1,96 +1,77 @@
-# HomelyHub — Static Frontend
+# HomelyHub Frontend
 
-This is the **static version** of the HomelyHub frontend.
+Frontend application for **HomelyHub**, a property-rental platform where users can explore accommodations, manage listings, make bookings, and use an AI trip planner.
 
-It is a copy of `frontend/` with **all Redux Toolkit logic removed**.
-Nothing else was changed — every component, className, CSS file, JSX
-structure, route and dependency is exactly the same as the original.
+## Tech Stack
 
-## Run it
+- React 18
+- Vite 6
+- React Router
+- Redux Toolkit and React Redux
+- Axios
+- Ant Design
+- Leaflet and React Leaflet
+- GSAP
+- React Hot Toast
+- Moment.js
+
+## Features
+
+- Browse and view property listings
+- Search and filter accommodations
+- View property details and map information
+- User signup, login, profile management, and password recovery
+- Add and manage accommodation listings
+- View bookings and booking details
+- Booking/payment flow screens
+- AI trip-planning interface
+- AI-assisted property-description interface
+- Responsive UI components
+
+## Project Structure
+
+```text
+Frontend/
+├── public/                 # Static images and public assets
+├── src/
+│   ├── ai/                 # Frontend AI-related helpers
+│   ├── components/         # UI components grouped by feature
+│   ├── css/                # Component and page styles
+│   ├── data/               # Static data
+│   ├── store/              # Redux slices and actions
+│   ├── utils/              # Shared utilities, including Axios setup
+│   ├── App.jsx             # Application routes
+│   └── main.jsx            # React entry point
+├── index.html
+├── vite.config.js
+└── package.json
+```
+
+## Requirements
+
+- Node.js and npm
+- The HomelyHub backend running locally or deployed
+
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Backend Connection
+
+The Axios instance is configured in `src/utils/axios.js`. It reads `VITE_API_BASE_URL` and sends requests with `withCredentials: true`, allowing credential cookies to be included.
+
+For local development, ensure the backend is running and that its CORS configuration permits the frontend origin. When deploying, configure the backend CORS origin and frontend API base URL to match your deployment.
+
+## Build
 
 ```bash
-npm install
-npm run dev
+npm run build
 ```
 
-## What was removed
-
-| Removed | Replaced with |
-| --- | --- |
-| `src/store/` (all slices + actions) | `src/data/staticData.js` — plain placeholder data |
-| `<Provider store={store}>` in `main.jsx` | nothing — the app renders directly |
-| `useSelector(...)` | `useState(STATIC_...)` inside each component |
-| `dispatch(someAction())` | a `// TODO: add your ... logic here` comment |
-| `@reduxjs/toolkit`, `react-redux` in `package.json` | removed from dependencies |
-
-## How to add your own logic
-
-Every place that used to talk to the store is marked with a comment.
-Search the project for:
-
-```
-TODO:
-```
-
-There are two kinds of spots:
-
-**1. Reading data** — a `useState` seeded with placeholder data:
-
-```jsx
-// STATIC: was `useSelector((state) => state.properties)`.
-// TODO: replace with your own fetch logic.
-const [properties] = useState(STATIC_PROPERTIES);
-```
-
-Swap the initial value for your API/context result (add a setter if you need
-one). The data shape in `src/data/staticData.js` matches what the JSX below
-it expects, so the markup keeps working unchanged.
-
-**2. Writing data** — an empty handler:
-
-```jsx
-const submitHandler = (e) => {
-  e.preventDefault();
-  // TODO: add your login logic here.
-  console.log({ email, password });
-  ...
-};
-```
-
-Drop your call in place of the `console.log`. The payload objects the original
-app sent are still spelled out in the code (booking details, new accomodation,
-updated profile fields), so you can pass them straight to your API.
-
-`src/utils/axios.js` is untouched and still points at `VITE_API_BASE_URL`
-from `.env`, so you can start making requests right away.
-
-## Files that contain TODOs
-
-```
-src/App.jsx                                    current user
-src/components/home/Header.jsx                 auth state, logout, reset filters
-src/components/home/Search.jsx                 search
-src/components/home/Filter.jsx                 filters
-src/components/home/PropertyList.jsx           properties + pagination
-src/components/propertyListing/PropertyListing.jsx   property details
-src/components/propertyListing/PaymentForm.jsx       auth state, save booking
-src/components/payment/Payment.jsx             create order, verify payment
-src/components/user/Login.jsx                  login
-src/components/user/Signup.jsx                 signup
-src/components/user/Profile.jsx                current user
-src/components/user/EditProfile.jsx            current user, update profile
-src/components/user/UpdatePassword.jsx         update password
-src/components/user/ForgetPassword.jsx         forgot password
-src/components/user/ResetPassword.jsx          reset password
-src/components/accomodation/Accomodation.jsx       my accomodations
-src/components/accomodation/AccomodationForm.jsx   create accomodation
-src/components/myBookings/MyBookings.jsx       my bookings
-src/components/myBookings/BookingDetails.jsx   booking details
-```
-
-## Placeholder data
-
-`src/data/staticData.js` holds the sample user, properties, property details,
-bookings, accomodations and payment details. Set
-`STATIC_IS_AUTHENTICATED` to `false` there to preview the logged-out UI.
-Delete the file once your own data is wired in.
+The production-ready files are generated in the `dist/` directory.
