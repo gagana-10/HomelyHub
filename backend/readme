@@ -1,0 +1,103 @@
+# HomelyHub Backend
+
+Backend API for **HomelyHub**, a property-rental platform. It provides user authentication, property listings, accommodation management, bookings, and AI-assisted trip planning and property-description generation.
+
+## Tech Stack
+
+- Node.js (ES modules)
+- Express 5
+- MongoDB with Mongoose
+- JWT and bcrypt for authentication
+- Groq SDK for AI features
+- ImageKit for property image storage
+- Nodemailer and Mailgen for password-reset emails
+
+## Features
+
+- User signup, login, logout, profile updates, and password changes
+- Forgot-password and reset-password flow
+- Browse, search, filter, and paginate property listings
+- Create and view a user's own accommodation listings
+- Create bookings and retrieve booking details/history
+- AI-generated trip plans with matching property suggestions
+- AI-generated property descriptions
+- Property image uploads through ImageKit
+
+## Project Structure
+
+```text
+backend/
+├── src/
+│   ├── ai/              # Groq client and AI functions
+│   ├── controllers/     # Request handling and business logic
+│   ├── Models/          # Mongoose models
+│   ├── routes/          # Express route definitions
+│   ├── utils/           # Database, mail, image, token and API helpers
+│   └── index.js         # Express app entry point
+├── package.json
+└── .env                 # Local secrets/configuration (do not commit)
+```
+
+## Requirements
+
+- Node.js and npm
+- MongoDB database (local or hosted)
+- API credentials for the external services used by enabled features
+
+## Setup
+
+1. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+   Or start it with:
+
+   ```bash
+   npm start
+   ```
+
+The server listens on the port specified by `PORT`. The root route (`/`) returns a simple server-running message.
+
+## API Base Path
+
+The API routes use the following base paths:
+
+| Feature | Base path |
+|---|---|
+| User and authentication | `/api/v1/rent/user` |
+| Property listings | `/api/v1/rent/listing` |
+| Bookings | `/api/v1/rent/user/booking` |
+| AI trip planning | `/api/v1/rent/trip` |
+
+### Main Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/rent/user/signup` | Register a user |
+| POST | `/api/v1/rent/user/login` | Log in |
+| GET | `/api/v1/rent/user/logout` | Log out |
+| GET | `/api/v1/rent/user/me` | Get the authenticated user |
+| PATCH | `/api/v1/rent/user/updateMe` | Update profile |
+| PATCH | `/api/v1/rent/user/updateMyPassword` | Change password |
+| POST | `/api/v1/rent/user/forgotPassword` | Request password reset |
+| PATCH | `/api/v1/rent/user/resetPassword/:token` | Reset password |
+| POST | `/api/v1/rent/user/newAccommodation` | Create an accommodation |
+| GET | `/api/v1/rent/user/myAccommodation` | Get the user's accommodations |
+| POST | `/api/v1/rent/user/generateDescription` | Generate a property description |
+| GET | `/api/v1/rent/listing` | Get property listings |
+| GET | `/api/v1/rent/listing/:id` | Get one property |
+| GET | `/api/v1/rent/user/booking` | Get the user's bookings |
+| GET | `/api/v1/rent/user/booking/:bookingId` | Get booking details |
+| POST | `/api/v1/rent/user/booking/create-order` | Create a booking order |
+| POST | `/api/v1/rent/user/booking/verify-payment` | Verify the payment flow and save a booking |
+| POST | `/api/v1/rent/trip` | Generate an AI trip plan |
+
+Protected endpoints require the authentication cookie/token expected by the application.
+
+## Important Notes
+
+- Configure the frontend origin in the backend CORS settings when deploying to a different domain.
+- The current booking controller contains a simplified/mock payment confirmation flow (`forceStatus === "success"`). It should not be treated as production payment-gateway verification.
+- Keep credentials in environment variables and use separate development and production configurations.
